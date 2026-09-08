@@ -97,6 +97,28 @@
       background: rgba(255, 255, 255, 0.3);
     }
 
+    .restaurant-dropdown-wrapper {
+      margin-bottom: 0.75rem;
+    }
+
+    .restaurant-dropdown {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.95);
+      color: #333;
+      -webkit-appearance: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232C7A4B' stroke-width='2'><polyline points='6 9 12 15 18 9'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      background-size: 18px;
+      padding-right: 2.5rem;
+    }
+
     .content {
       flex: 1;
       overflow-y: auto;
@@ -144,6 +166,214 @@
       text-align: center;
       padding: 3rem 1rem;
       color: #999;
+    }
+
+    .add-recipe-btn {
+      display: block;
+      width: 100%;
+      padding: 0.75rem;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px dashed rgba(255, 255, 255, 0.5);
+      color: white;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 0.75rem;
+      text-align: center;
+    }
+
+    .add-recipe-btn:active {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: flex-end;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: white;
+      width: 100%;
+      max-height: 88vh;
+      border-radius: 16px 16px 0 0;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      border-bottom: 1px solid #eee;
+      flex-shrink: 0;
+    }
+
+    .modal-header h2 {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      font-size: 22px;
+      color: #999;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+
+    .modal-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #666;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 0.65rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      background: white;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .ingredient-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 0.5rem;
+      align-items: center;
+    }
+
+    .ingredient-row .form-input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ingredient-row .amt-input {
+      max-width: 60px;
+      flex: none;
+    }
+
+    .ingredient-row .unit-input {
+      max-width: 70px;
+      flex: none;
+    }
+
+    .remove-ingredient-btn {
+      background: #f8d7da;
+      color: #721c24;
+      border: none;
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      flex: none;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .add-ingredient-btn {
+      width: 100%;
+      padding: 0.6rem;
+      background: #f0f0f0;
+      color: #333;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.25rem;
+    }
+
+    .category-block {
+      border: 1px solid #eee;
+      border-radius: 10px;
+      padding: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .category-block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .remove-category-btn {
+      font-size: 12px;
+      color: #721c24;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .add-category-btn {
+      width: 100%;
+      padding: 0.7rem;
+      background: #e8f5ee;
+      color: #2C7A4B;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 1rem;
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 10px;
+      padding: 1rem;
+      border-top: 1px solid #eee;
+      flex-shrink: 0;
+    }
+
+    .form-error {
+      color: #721c24;
+      background: #f8d7da;
+      padding: 0.6rem;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .delete-recipe-btn {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .delete-recipe-btn:active {
+      background: #f1b0b7;
     }
 
     .empty-icon {
@@ -507,6 +737,11 @@
         <div class="search-input">
           <input type="text" id="searchInput" placeholder="Search recipes..." oninput="filterRecipes()" />
         </div>
+        <div class="restaurant-dropdown-wrapper">
+          <select class="restaurant-dropdown" id="restaurantDropdown" onchange="filterByRestaurant(this.value)">
+            <option value="all">All Restaurants</option>
+          </select>
+        </div>
         <div class="filter-tags">
           <div class="filter-tag" onclick="filterByRestaurant('all')">All</div>
           <div class="filter-tag" onclick="filterByRestaurant('Olive Garden')">Olive Garden</div>
@@ -517,8 +752,52 @@
           <div class="filter-tag" onclick="filterByRestaurant('Panda Express')">Panda Express</div>
           <div class="filter-tag" onclick="filterByRestaurant('Texas Roadhouse')">Texas Roadhouse</div>
         </div>
+        <button class="add-recipe-btn" onclick="openAddRecipeModal()">+ Add Your Own Recipe</button>
       </div>
       <div class="content" id="recipeList"></div>
+    </div>
+
+    <!-- ADD RECIPE MODAL -->
+    <div class="modal-overlay" id="addRecipeModal">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h2>Add Your Own Recipe</h2>
+          <div class="modal-close" onclick="closeAddRecipeModal()">✕</div>
+        </div>
+        <div class="modal-body">
+          <div class="form-error" id="formError"></div>
+
+          <div class="form-group">
+            <label class="form-label">Restaurant / Source</label>
+            <input type="text" class="form-input" id="newRestaurant" placeholder="e.g. My Kitchen, Olive Garden...">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Recipe Name</label>
+            <input type="text" class="form-input" id="newRecipeName" placeholder="e.g. Grandma's Chili">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Base Servings</label>
+            <input type="number" class="form-input" id="newServings" value="4" min="1" max="24">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Ingredients</label>
+            <div id="categoryContainer"></div>
+            <button type="button" class="add-category-btn" onclick="addCategoryBlock()">+ Add Ingredient Category</button>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Instructions (one step per line)</label>
+            <textarea class="form-textarea" id="newInstructions" placeholder="Brown the ground beef in a pot...&#10;Add onion and garlic...&#10;Simmer for 20 minutes..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" onclick="closeAddRecipeModal()">Cancel</button>
+          <button class="btn-primary" onclick="saveNewRecipe()">Save Recipe</button>
+        </div>
+      </div>
     </div>
 
     <!-- RECIPE VIEW -->
@@ -550,7 +829,7 @@
           <span id="checked">0</span> of <span id="total">0</span> items
         </div>
       </div>
-      <div class="footer">
+      <div class="footer" id="recipeFooter">
         <button class="btn-secondary" id="resetBtn">↻ Reset</button>
         <button class="btn-primary" id="shareBtn">↗ Share</button>
       </div>
@@ -7252,6 +7531,197 @@
     let currentRecipe = null;
     let currentServings = 4;
     let checkedItems = new Set();
+    let categoryBlockCount = 0;
+
+    function loadCustomRecipes() {
+      try {
+        const stored = localStorage.getItem('customRecipes');
+        if (!stored) return;
+        const customRecipes = JSON.parse(stored);
+        for (const restaurant in customRecipes) {
+          if (!recipes[restaurant]) recipes[restaurant] = {};
+          for (const recipeName in customRecipes[restaurant]) {
+            recipes[restaurant][recipeName] = customRecipes[restaurant][recipeName];
+          }
+        }
+      } catch (e) {
+        console.error('Could not load custom recipes', e);
+      }
+    }
+
+    function saveCustomRecipesToStorage(customRecipes) {
+      try {
+        localStorage.setItem('customRecipes', JSON.stringify(customRecipes));
+        return true;
+      } catch (e) {
+        console.error('Could not save custom recipe', e);
+        return false;
+      }
+    }
+
+    function getCustomRecipes() {
+      try {
+        const stored = localStorage.getItem('customRecipes');
+        return stored ? JSON.parse(stored) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function openAddRecipeModal() {
+      document.getElementById('newRestaurant').value = '';
+      document.getElementById('newRecipeName').value = '';
+      document.getElementById('newServings').value = 4;
+      document.getElementById('newInstructions').value = '';
+      document.getElementById('formError').style.display = 'none';
+      document.getElementById('categoryContainer').innerHTML = '';
+      categoryBlockCount = 0;
+      addCategoryBlock();
+      document.getElementById('addRecipeModal').classList.add('active');
+    }
+
+    function closeAddRecipeModal() {
+      document.getElementById('addRecipeModal').classList.remove('active');
+    }
+
+    function addCategoryBlock() {
+      categoryBlockCount++;
+      const id = categoryBlockCount;
+      const container = document.getElementById('categoryContainer');
+      const block = document.createElement('div');
+      block.className = 'category-block';
+      block.id = 'categoryBlock' + id;
+      block.innerHTML = `
+        <div class="category-block-header">
+          <input type="text" class="form-input" placeholder="Category (e.g. Produce)" style="font-weight:600;" id="categoryName${id}">
+          <span class="remove-category-btn" onclick="removeCategoryBlock(${id})" style="margin-left:8px;">Remove</span>
+        </div>
+        <div id="ingredientRows${id}"></div>
+        <button type="button" class="add-ingredient-btn" onclick="addIngredientRow(${id})">+ Add Ingredient</button>
+      `;
+      container.appendChild(block);
+      addIngredientRow(id);
+    }
+
+    function removeCategoryBlock(id) {
+      const block = document.getElementById('categoryBlock' + id);
+      if (block) block.remove();
+    }
+
+    function addIngredientRow(categoryId) {
+      const rowsContainer = document.getElementById('ingredientRows' + categoryId);
+      const row = document.createElement('div');
+      row.className = 'ingredient-row';
+      row.innerHTML = `
+        <input type="number" class="form-input amt-input" placeholder="Qty" step="0.25">
+        <input type="text" class="form-input unit-input" placeholder="Unit">
+        <input type="text" class="form-input" placeholder="Ingredient name">
+        <button type="button" class="remove-ingredient-btn" onclick="this.parentElement.remove()">✕</button>
+      `;
+      rowsContainer.appendChild(row);
+    }
+
+    function saveNewRecipe() {
+      const restaurant = document.getElementById('newRestaurant').value.trim();
+      const recipeName = document.getElementById('newRecipeName').value.trim();
+      const baseServings = parseInt(document.getElementById('newServings').value) || 4;
+      const instructionsRaw = document.getElementById('newInstructions').value.trim();
+      const errorEl = document.getElementById('formError');
+
+      if (!restaurant || !recipeName) {
+        errorEl.textContent = 'Please enter both a restaurant/source and a recipe name.';
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      const categories = {};
+      const categoryBlocks = document.querySelectorAll('.category-block');
+      let hasIngredient = false;
+
+      categoryBlocks.forEach(block => {
+        const idMatch = block.id.match(/categoryBlock(\d+)/);
+        const id = idMatch[1];
+        const categoryNameInput = document.getElementById('categoryName' + id);
+        const categoryName = categoryNameInput.value.trim() || 'Ingredients';
+        const rows = block.querySelectorAll('.ingredient-row');
+        const items = [];
+
+        rows.forEach(row => {
+          const inputs = row.querySelectorAll('input');
+          const amt = inputs[0].value.trim();
+          const unit = inputs[1].value.trim();
+          const name = inputs[2].value.trim();
+          if (name) {
+            items.push({
+              amount: amt === '' ? null : parseFloat(amt),
+              unit: unit,
+              name: name
+            });
+            hasIngredient = true;
+          }
+        });
+
+        if (items.length > 0) {
+          categories[categoryName] = items;
+        }
+      });
+
+      if (!hasIngredient) {
+        errorEl.textContent = 'Please add at least one ingredient.';
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      const instructions = instructionsRaw
+        ? instructionsRaw.split('\n').map(s => s.trim()).filter(s => s.length > 0)
+        : [];
+
+      const newRecipe = {
+        baseServings: baseServings,
+        categories: categories,
+        instructions: instructions,
+        custom: true
+      };
+
+      // Add to in-memory recipes
+      if (!recipes[restaurant]) recipes[restaurant] = {};
+      recipes[restaurant][recipeName] = newRecipe;
+
+      // Persist to localStorage
+      const customRecipes = getCustomRecipes();
+      if (!customRecipes[restaurant]) customRecipes[restaurant] = {};
+      customRecipes[restaurant][recipeName] = newRecipe;
+      const saved = saveCustomRecipesToStorage(customRecipes);
+
+      if (!saved) {
+        errorEl.textContent = 'Could not save recipe to this device\'s storage. It will only last for this session.';
+        errorEl.style.display = 'block';
+      }
+
+      closeAddRecipeModal();
+      buildRecipeList();
+    }
+
+    function deleteCustomRecipe(restaurant, recipeName) {
+      if (recipes[restaurant] && recipes[restaurant][recipeName]) {
+        delete recipes[restaurant][recipeName];
+        if (Object.keys(recipes[restaurant]).length === 0) {
+          delete recipes[restaurant];
+        }
+      }
+
+      const customRecipes = getCustomRecipes();
+      if (customRecipes[restaurant] && customRecipes[restaurant][recipeName]) {
+        delete customRecipes[restaurant][recipeName];
+        if (Object.keys(customRecipes[restaurant]).length === 0) {
+          delete customRecipes[restaurant];
+        }
+        saveCustomRecipesToStorage(customRecipes);
+      }
+
+      backToSearch();
+      buildRecipeList();
+    }
 
     function buildRecipeList() {
       allRecipes = [];
@@ -7264,7 +7734,15 @@
           });
         });
       });
+      populateRestaurantDropdown();
       displayRecipes();
+    }
+
+    function populateRestaurantDropdown() {
+      const dropdown = document.getElementById('restaurantDropdown');
+      const restaurantNames = Object.keys(recipes).sort((a, b) => a.localeCompare(b));
+      const options = restaurantNames.map(name => `<option value="${name.replace(/"/g, '&quot;')}">${name}</option>`).join('');
+      dropdown.innerHTML = '<option value="all">All Restaurants</option>' + options;
     }
 
     function displayRecipes() {
@@ -7298,6 +7776,10 @@
 
     function filterByRestaurant(restaurant) {
       currentFilter = restaurant;
+      const dropdown = document.getElementById('restaurantDropdown');
+      if (dropdown && dropdown.value !== restaurant) {
+        dropdown.value = restaurant;
+      }
       displayRecipes();
     }
 
@@ -7315,6 +7797,23 @@
       renderIngredients();
       updateProgress();
       switchTab('ingredients');
+
+      const footer = document.getElementById('recipeFooter');
+      const existingDeleteBtn = document.getElementById('deleteRecipeBtn');
+      if (existingDeleteBtn) existingDeleteBtn.remove();
+
+      if (currentRecipe.custom) {
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'btn-secondary delete-recipe-btn';
+        deleteBtn.id = 'deleteRecipeBtn';
+        deleteBtn.textContent = '🗑 Delete';
+        deleteBtn.onclick = () => {
+          if (confirm('Delete this recipe? This cannot be undone.')) {
+            deleteCustomRecipe(currentRecipe.restaurant, currentRecipe.name);
+          }
+        };
+        footer.appendChild(deleteBtn);
+      }
 
       document.getElementById('recipeView').classList.add('active');
       document.getElementById('searchView').style.display = 'none';
@@ -7498,6 +7997,7 @@
     });
 
     // Initialize
+    loadCustomRecipes();
     buildRecipeList();
   </script>
 </body>
